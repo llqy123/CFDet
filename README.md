@@ -1,8 +1,8 @@
 <h2 align="center">
-✨SAM based Region-Word Clustering and Inference Score Adjusting for Open-Vocabulary Object Detection
+✨Foreground-aware Continuous Semantic Alignment for Open-Vocabulary Object Detection
 </h2>
 
-This repository is the official implementation of [**SAM based Region-Word Clustering and Inference Score Adjusting for Open-Vocabulary Object Detection**](https://dl.acm.org/doi/10.1145/3746027.3754501) accepted by [**ACM MM 2025**](https://acmmm2025.org/).      
+This repository is the official implementation of [**Foreground-aware Continuous Semantic Alignment for Open-Vocabulary Object Detection**]() accepted by [** 2026**]().      
 > Qiuyu Liang, Yongqiang Zhang*  
 
 ## 📍Installation
