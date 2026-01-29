@@ -52,7 +52,7 @@ Download the trained network weights.
 | [config_OV-COCO_RN50](configs/coco_caption_faster_rcnn_r50_caffe_c4_90k.py) | COCO Caption | 37.9      | 55.4            |50.8             | paper| 
 | [config_OV-COCO_RN50](configs/coco_caption_faster_rcnn_r50_caffe_c4_90k.py) | COCO Caption | 37.9      | 55.2            |50.7            | [weight](https://drive.google.com/file/d/18zIBO3Ca2gdmytFaNFrVj6xdl6PuazCh/view?usp=drive_link)| 
 <p align="left">
-<img src="COCO_result.png" width=80%>
+<img src="COCO_result.png" width=85%>
 <p>
 
 ## 🙏Citation
