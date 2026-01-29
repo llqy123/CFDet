@@ -7,26 +7,25 @@ This repository is the official implementation of [**Foreground-aware Continuous
 
 ## 📍Installation
 ### Requirements
-- Linux with Cuda == 11.1.
+- Linux with Cuda == 11.3.
 - Python == 3.8.20.
-- PyTorch == 1.9.0.
-  Install them together at [pytorch.org](https://pytorch.org) to make sure of this. Note, please check
-  PyTorch version matches that is required by Detectron2.
-- Detectron2: follow [Detectron2 installation instructions](https://detectron2.readthedocs.io/tutorials/install.html).
+- PyTorch == 1.12.1.
+  Install them together at [pytorch.org](https://pytorch.org) to make sure of this.
+- MMDetection 3.x: follow [MMDetection 3.x](https://github.com/open-mmlab/mmdetection/tree/3.x).
 
 ### Example conda environment setup
 ```bash
-conda create --name cadet python=3.8.20 -y
-conda activate cadet
-pip install torch==1.9.0+cu111 torchvision==0.10.0+cu111 torchaudio==0.9.0 -f https://download.pytorch.org/whl/torch_stable.html -i https://pypi.tuna.tsinghua.edu.cn/simple
+conda create --name cfdet python=3.8.20 -y
+conda activate cfdet
+pip install torch==1.12.1+cu113 torchvision==0.13.1+cu113 torchaudio==0.12.1 --extra-index-url https://download.pytorch.org/whl/cu113
 
 # under your working directory
 
-git clone https://github.com/llqy123/CADet.git
-cd CADet
-cd detectron2
-pip install -e .
-cd ..
+git clone https://github.com/llqy123/CFDet.git
+cd CFDet
+pip install openmim mmengine
+mim install "mmcv>=2.0.0rc4"
+mim install mmdet>=3.0.0rc6
 pip install -r requirements.txt
 ```
 
@@ -36,25 +35,24 @@ Please first [prepare datasets](prepare_datasets.md).
 
 Similar to baseline [**VLDet**](https://github.com/clin1223/VLDet), our CADet models are finetuned on the corresponding [Box-Supervised models](https://drive.google.com/drive/folders/1ngb1mBOUvFpkcUM7D3bgIkMdUj2W5FUa?usp=sharing) (indicated by MODEL.WEIGHTS in the config files). Please train or download the Box-Supervised model and place them under CADet_ROOT/models/ before training the CADet models.
 
-To train a model with OV-COCO dataset, run
+To train a model with OV-COCO dataset with 8 GPUs, run
 
 ```
-python train_net.py --num-gpus 8 --config-file configs/CADet_OVCOCO_CLIP_R50_1x_caption.yaml
+python -m torch.distributed.launch --nnodes 1 --node_rank 0 --master_addr "127.0.0.1" --nproc_per_node 8 --master_port 29500 tools/train.py configs/coco_caption_faster_rcnn_r50_caffe_c4_90k.py --launcher pytorch
 ``` 
 
-To evaluate a model with a trained/ pretrained model, run 
+To evaluate a model with a trained model with 8 GPUs, run 
 
 ```
-
-python train_net.py --num-gpus 8 --config-file configs/CADet_OVCOCO_CLIP_R50_1x_caption.yaml --eval-only MODEL.WEIGHTS /path/to/weight.pth
+python -m torch.distributed.launch --nnodes 1 --node_rank 0 --master_addr "127.0.0.1" --nproc_per_node 8 --master_port 29500 tools/test.py configs/coco_caption_faster_rcnn_r50_caffe_c4_90k.py /path/to/weight.pth --launcher pytorch
 ``` 
 
 Download the trained network weights.
 
 | OV-COCO  | Novel AP50 | Base AP50 | Overall AP50 | Weight |
 |----------|-----------|-----------------|-----------------|-----------------|
-| [config_RN50](configs/CADet_OVCOCO_CLIP_R50_1x_caption.yaml) | 36.4      | 50.6            |46.9             | paper| 
-| [config_RN50](configs/CADet_OVCOCO_CLIP_R50_1x_caption.yaml) | 36.4      | 51.0            |47.2             | [weight](https://drive.google.com/file/d/1wsLp4MO-Cpy0Y6wwqWiPwsRoP6hu-8jH/view?usp=sharing)| 
+| [config_OV-COCO_RN50](configs/coco_caption_faster_rcnn_r50_caffe_c4_90k.py) | 37.9      | 55.4            |50.8             | paper| 
+| [config_OV-COCO_RN50](configs/coco_caption_faster_rcnn_r50_caffe_c4_90k.py) | 37.9      | 55.2            |50.7            | [weight](https://drive.google.com/file/d/18zIBO3Ca2gdmytFaNFrVj6xdl6PuazCh/view?usp=drive_link)| 
 <p align="left">
 <img src="COCO_result.png" width=80%>
 <p>
@@ -64,14 +62,8 @@ Download the trained network weights.
 If you find this project useful for your research, please use the following BibTeX entry.
 
 ```
-@inproceedings{liang2025sam,
-  title={SAM based Region-Word Clustering and Inference Score Adjusting for Open-Vocabulary Object Detection},
-  author={Liang, Qiuyu and Zhang, Yongqiang},
-  booktitle={Proceedings of the 33rd ACM International Conference on Multimedia},
-  pages={2596--2605},
-  year={2025}
-}
+
 ```
 
 ## 🤝Acknowledgement
-This repository was built on top of [Detectron2](https://github.com/facebookresearch/detectron2), [Detic](https://github.com/facebookresearch/Detic.git), [RegionCLIP](https://github.com/microsoft/RegionCLIP.git), [OVR-CNN](https://github.com/alirezazareian/ovr-cnn), [VLDet](https://github.com/clin1223/VLDet) and [Segment Anything Model](https://github.com/facebookresearch/segment-anything/tree/main). We thank for their hard work.
+This repository was built on top of [MMDetection 3.x](https://github.com/open-mmlab/mmdetection/tree/3.x), [BARON](https://github.com/wusize/ovdet) and [Segment Anything Model](https://github.com/facebookresearch/segment-anything/tree/main). We thank for their hard work.
